@@ -14,7 +14,6 @@ from cybrid_api_id.model.access_token_list import AccessTokenList
 from cybrid_api_id.model.application import Application
 from cybrid_api_id.model.application_list import ApplicationList
 from cybrid_api_id.model.application_with_secret import ApplicationWithSecret
-from cybrid_api_id.model.application_with_secret_all_of import ApplicationWithSecretAllOf
 from cybrid_api_id.model.authorization import Authorization
 from cybrid_api_id.model.authorization_list import AuthorizationList
 from cybrid_api_id.model.customer_token import CustomerToken
