@@ -64,6 +64,9 @@ with cybrid_api_id.ApiClient(configuration) as api_client:
         ip_allowlist=[
             "ip_allowlist_example",
         ],
+        scopes=[
+            "banks:read",
+        ],
     ) # PostBankApplication | 
 
     # example passing only required values which don't have defaults set
