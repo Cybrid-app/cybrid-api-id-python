@@ -16,7 +16,7 @@ Method | HTTP request | Description
 
 Create user
 
-Creates a user.  Required scope: **users:execute**
+Creates a user.  Superseded by `POST /api/invitations`: where invitations are enabled for the organization, answers 501.  Required scope: **users:execute**
 
 ### Example
 
@@ -328,12 +328,14 @@ with cybrid_api_id.ApiClient(configuration) as api_client:
     page = ListRequestPage(0) # int | The page index to retrieve. (optional)
     per_page = ListRequestPerPage(1) # int | The number of entities per page to return. (optional)
     guid = "guid_example" # str | Comma separated guids to list users for. (optional)
+    customer_guid = "customer_guid_example" # str | Comma separated customer guids; lists the users with access to any of them. (optional)
+    bank_guid = "bank_guid_example" # str | Comma separated bank guids; lists the users with access to a customer of any of them. (optional)
 
     # example passing only required values which don't have defaults set
     # and optional values
     try:
         # List users
-        api_response = api_instance.list_user(page=page, per_page=per_page, guid=guid)
+        api_response = api_instance.list_user(page=page, per_page=per_page, guid=guid, customer_guid=customer_guid, bank_guid=bank_guid)
         pprint(api_response)
     except cybrid_api_id.ApiException as e:
         print("Exception when calling UsersIdpApi->list_user: %s\n" % e)
@@ -347,6 +349,8 @@ Name | Type | Description  | Notes
  **page** | **int**| The page index to retrieve. | [optional]
  **per_page** | **int**| The number of entities per page to return. | [optional]
  **guid** | **str**| Comma separated guids to list users for. | [optional]
+ **customer_guid** | **str**| Comma separated customer guids; lists the users with access to any of them. | [optional]
+ **bank_guid** | **str**| Comma separated bank guids; lists the users with access to a customer of any of them. | [optional]
 
 ### Return type
 
